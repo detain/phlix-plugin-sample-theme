@@ -309,6 +309,28 @@ when the real one is absent, and `phpstan.neon` picks them up via
 `scanDirectories`. They exist so this repo's CI can run standalone; they are
 never used inside a real server, where the host supplies both.
 
+**The family posture on host tables in plugin tests (S-themes-18).** This
+repo's refusal stands as the default for new theme repos: the sample suite
+asserts *properties* of what it ships, never copies of host tables —
+re-typing the 53-name allowlist or the value grammar here would mint a
+second hand transcription that drifts silently, the exact failure mode
+phlix-server's S228 finding is about. Where a plugin suite must check a host
+**table**, the canonical route is the ladder the stubs above already walk
+(S-themes-13): autoloadable host class → host source on disk (a sibling
+`phlix-server` checkout, or an installed tree under `var/plugins`) → the
+repo's dev-stub. The load is pinned: `phlixThemeStubAssertParity` in
+`tests/bootstrap.php` re-compares every stub against the host, comments
+stripped, on every run where the host is reachable, and a test that resolves
+an authority records its provenance with it.
+`phlix-plugin-arctic-jade-theme`'s `ArcticJadePluginTest` is the worked
+example — its token test reads the real `ThemeTokenAllowlist::all()` and
+names its provenance in every assertion. A hand-transcribed copy of a host
+table in a plugin test is forbidden (phlix-themes-023). One exception of
+shape: `ThemeTokenValidator` is not self-contained, so no code-identical
+stub of it exists; where its value grammar must be checked, the plugin keeps
+a local mirror that a reachability-pinned agreement test binds to the real
+`isSafeValue()` — skipped honestly in isolation, red on drift in the estate.
+
 ## Licence
 
 MIT, matching the rest of the Phlix plugin/interop surface. (Phlix's

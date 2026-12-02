@@ -160,7 +160,7 @@ Setting a custom property nothing reads is a no-op. Thirteen of the 53
 allowlisted names are `--color-*` aliases the host's S228 finding named dead,
 on a shared census (first measured 2026-08-04 from the shipped SPA;
 re-censused 2026-09-05 across every repo's `var()` surface — phlix-server's
-`ThemeTokenAllowlist` records it). A fresh re-census 2026-12-04 at `phlix-ui`
+`ThemeTokenAllowlist` records it). A fresh re-census 2026-12-02 at `phlix-ui`
 origin/master `14eb7ca8` splits them ten/three, not twelve/one. The method
 each cohort README now carries: component-only — exact-form `var(--NAME)`
 reads in `phlix-ui`'s `src` tree (`*.vue` / `*.ts` components), excluding the
@@ -171,11 +171,12 @@ apart because it ships to no client. Ten of the thirteen have no shipped-SPA
 read site in any form: `--color-primary-hover`, `--color-primary-active`,
 `--color-text-subtle`, `--color-surface-hover`, `--color-surface-elevated`,
 `--color-surface-active`, `--color-border-subtle`, `--color-success-bg`,
-`--color-warning-bg`, `--color-info-bg`. Three gained live readers when the
-photo pages landed (2026-11-29): `--color-text-secondary` (8 sites —
-`SyncPlayPage`, `ParentalControlsPage`, admin `UpdateAvailableBanner`),
-`--color-primary` (3 photo-page sites, plus the dev-only preview page) and
-`--color-error-bg` (2 sites in `ParentalControlsPage`). The thirteen:
+`--color-warning-bg`, `--color-info-bg`. Three gained live readers since the
+2026-09-05 census: `--color-text-secondary` (2026-10-30, `bd3c24a1` — 8 sites
+in `SyncPlayPage`, `ParentalControlsPage`, admin `UpdateAvailableBanner`),
+while the 2026-11-29 photo work (`190a6bcb`) added `--color-primary`
+(3 shipped-SPA sites, plus the dev-only preview page) and `--color-error-bg`
+(2 sites in `ParentalControlsPage`). The thirteen:
 
 ```
 --color-primary          --color-surface-hover      --color-error-bg

@@ -71,7 +71,7 @@ use Psr\Container\ContainerInterface;
  * finding named dead. Shared census (sample-side measurement 2026-08-04;
  * host re-census 2026-09-05, recorded in
  * `Phlix\Theming\ThemeTokenAllowlist::LEGACY_ALIAS`). A fresh re-census
- * 2026-12-04 at `phlix-ui` origin/master `14eb7ca8` splits them ten/three,
+ * 2026-12-02 at `phlix-ui` origin/master `14eb7ca8` splits them ten/three,
  * not twelve/one. The method each cohort README now carries: component-only
  * — exact-form `var(--NAME)` reads in `phlix-ui`'s `src` tree
  * (`*.vue` / `*.ts` components), excluding the pin-table literals in
@@ -81,11 +81,12 @@ use Psr\Container\ContainerInterface;
  * read site in any form: `--color-primary-hover`, `--color-primary-active`,
  * `--color-text-subtle`, `--color-surface-hover`, `--color-surface-elevated`,
  * `--color-surface-active`, `--color-border-subtle`, `--color-success-bg`,
- * `--color-warning-bg`, `--color-info-bg`. Three gained live readers when
- * the photo pages landed (2026-11-29): `--color-text-secondary` (8 sites —
- * `SyncPlayPage`, `ParentalControlsPage`, admin `UpdateAvailableBanner`),
- * `--color-primary` (3 photo-page sites, plus the dev-only preview page) and
- * `--color-error-bg` (2 sites in `ParentalControlsPage`). All 13 stay
+ * `--color-warning-bg`, `--color-info-bg`. Three gained live readers since
+ * the 2026-09-05 census: `--color-text-secondary` (2026-10-30, `bd3c24a1` —
+ * 8 sites in `SyncPlayPage`, `ParentalControlsPage`, admin
+ * `UpdateAvailableBanner`), while the 2026-11-29 photo work (`190a6bcb`)
+ * added `--color-primary` (3 shipped-SPA sites, plus the dev-only preview
+ * page) and `--color-error-bg` (2 sites in `ParentalControlsPage`). All 13 stay
  * omitted on purpose. The three read ones resolve through midnight's
  * `phlix-tokens` `src/css/colors.css` `var()` indirection
  * (`--color-text-secondary: var(--text-muted)`,

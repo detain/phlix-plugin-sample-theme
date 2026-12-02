@@ -160,10 +160,22 @@ Setting a custom property nothing reads is a no-op. Thirteen of the 53
 allowlisted names are `--color-*` aliases the host's S228 finding named dead,
 on a shared census (first measured 2026-08-04 from the shipped SPA;
 re-censused 2026-09-05 across every repo's `var()` surface — phlix-server's
-`ThemeTokenAllowlist` records it): twelve have **zero `var()` consumers
-estate-wide**, and the thirteenth — `--color-primary` — is read by exactly
-one surface, the dev-only preview page `phlix-ui/src/dev/swatches.html`,
-which ships to no client. The thirteen:
+`ThemeTokenAllowlist` records it). A fresh re-census 2026-12-04 at `phlix-ui`
+origin/master `14eb7ca8` splits them ten/three, not twelve/one. The method
+each cohort README now carries: component-only — exact-form `var(--NAME)`
+reads in `phlix-ui`'s `src` tree (`*.vue` / `*.ts` components), excluding the
+pin-table literals in `src/pages/deadColorTokens.test.ts` (they encode the
+table, they do not consume it), with the dev-only `src/dev/swatches.html`
+page listed
+apart because it ships to no client. Ten of the thirteen have no shipped-SPA
+read site in any form: `--color-primary-hover`, `--color-primary-active`,
+`--color-text-subtle`, `--color-surface-hover`, `--color-surface-elevated`,
+`--color-surface-active`, `--color-border-subtle`, `--color-success-bg`,
+`--color-warning-bg`, `--color-info-bg`. Three gained live readers when the
+photo pages landed (2026-11-29): `--color-text-secondary` (8 sites —
+`SyncPlayPage`, `ParentalControlsPage`, admin `UpdateAvailableBanner`),
+`--color-primary` (3 photo-page sites, plus the dev-only preview page) and
+`--color-error-bg` (2 sites in `ParentalControlsPage`). The thirteen:
 
 ```
 --color-primary          --color-surface-hover      --color-error-bg
@@ -173,10 +185,19 @@ which ships to no client. The thirteen:
 --color-text-subtle
 ```
 
-This sample omits all thirteen on purpose, and a test keeps them omitted. The
-nine aliases that *are* still read — `--color-bg`, `--color-surface`,
-`--color-text`, `--color-text-muted`, `--color-border` and the four status
-aliases — are set wherever the corresponding modern token is overridden.
+This sample omits all thirteen on purpose, and a test keeps them omitted.
+The three read ones resolve through midnight's `phlix-tokens`
+`src/css/colors.css` `var()` indirection (`--color-text-secondary:
+var(--text-muted)`, `--color-primary: var(--accent)` style chains), not
+through this payload: in the browser an alias follows whatever twin the
+payload overrides; only the server wire map
+(`ThemeSourceRegistry::resolveTokens`) keeps the omitted aliases midnight's
+literals — the same ship-set-not-consumed-set seam the phantom-violet and
+spectral-dusk READMEs disclose rather than smuggle. The nine aliases that
+*are* still read — `--color-bg`, `--color-surface`, `--color-text`,
+`--color-text-muted`, `--color-border` and the four status aliases — are set
+wherever the corresponding modern token is overridden; with the three above,
+12 of the 22 aliases carry live shipped-SPA readers at this pin.
 
 If you fork this plugin, keep that habit: re-hue through the six semantic
 `--accent*` tokens and the surface/text/border ramps, and only add an alias you

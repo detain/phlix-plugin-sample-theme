@@ -70,16 +70,35 @@ use Psr\Container\ContainerInterface;
  * `--color-info-bg`) are the leftover `--color-*` aliases the host's S228
  * finding named dead. Shared census (sample-side measurement 2026-08-04;
  * host re-census 2026-09-05, recorded in
- * `Phlix\Theming\ThemeTokenAllowlist::LEGACY_ALIAS`): 12 have **zero `var()`
- * consumers estate-wide**, and the 13th — `--color-primary` — is read by
- * exactly one surface, the dev-only preview page
- * `phlix-ui/src/dev/swatches.html`, which ships to no client. Setting a
- * property nothing reads is a no-op that only inflates the payload, so all
- * 13 are omitted on purpose: this sample models what a real theme should
- * ship. The nine `--color-*` aliases that ARE still read (`--color-bg`,
+ * `Phlix\Theming\ThemeTokenAllowlist::LEGACY_ALIAS`). A fresh re-census
+ * 2026-12-04 at `phlix-ui` origin/master `14eb7ca8` splits them ten/three,
+ * not twelve/one. The method each cohort README now carries: component-only
+ * — exact-form `var(--NAME)` reads in `phlix-ui`'s `src` tree
+ * (`*.vue` / `*.ts` components), excluding the pin-table literals in
+ * `src/pages/deadColorTokens.test.ts` (they encode the table, they do not
+ * consume it), with the dev-only `src/dev/swatches.html` page listed apart
+ * because it ships to no client. Ten of the thirteen have no shipped-SPA
+ * read site in any form: `--color-primary-hover`, `--color-primary-active`,
+ * `--color-text-subtle`, `--color-surface-hover`, `--color-surface-elevated`,
+ * `--color-surface-active`, `--color-border-subtle`, `--color-success-bg`,
+ * `--color-warning-bg`, `--color-info-bg`. Three gained live readers when
+ * the photo pages landed (2026-11-29): `--color-text-secondary` (8 sites —
+ * `SyncPlayPage`, `ParentalControlsPage`, admin `UpdateAvailableBanner`),
+ * `--color-primary` (3 photo-page sites, plus the dev-only preview page) and
+ * `--color-error-bg` (2 sites in `ParentalControlsPage`). All 13 stay
+ * omitted on purpose. The three read ones resolve through midnight's
+ * `phlix-tokens` `src/css/colors.css` `var()` indirection
+ * (`--color-text-secondary: var(--text-muted)`,
+ * `--color-primary: var(--accent)` style chains), not through this payload:
+ * in the browser an alias follows whatever twin the payload overrides; only
+ * the server wire map (`ThemeSourceRegistry::resolveTokens`) keeps the
+ * omitted aliases midnight's literals — the same ship-set-not-consumed-set
+ * seam the phantom-violet and spectral-dusk READMEs disclose rather than
+ * smuggle. The nine `--color-*` aliases that ARE still read (`--color-bg`,
  * `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`,
  * plus the four status aliases) are kept where the corresponding modern
- * token is overridden.
+ * token is overridden; with the three above, 12 of the 22 aliases carry
+ * live shipped-SPA readers at this pin.
  *
  * ## Resident-memory contract
  *

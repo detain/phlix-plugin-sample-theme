@@ -202,7 +202,7 @@ final class SampleThemePluginTest extends TestCase
 
         // onEnable() runs synchronously on a resident worker thread at boot for
         // every worker; anything but a no-op here stalls the fleet.
-        $plugin->onEnable($this->createMock(ContainerInterface::class));
+        $plugin->onEnable($this->createStub(ContainerInterface::class));
         $plugin->onDisable();
 
         self::assertSame([], $plugin->subscribedEvents());

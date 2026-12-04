@@ -44,15 +44,11 @@ use Psr\Container\ContainerInterface;
  * `tests/Unit/Plugins/SampleThemePluginTest.php`, where the production classes
  * actually exist.
  *
- * Since S-themes-08b the WCAG contrast laws (faint / subtle / focus-ring)
- * live in `tests/TokenContrastTest.php` — the standalone family reference
- * template they were extracted from here into (with the in-template token
- * count pin). What stays in this file is the payload-shape law set: the
- * grammar and census pins above, and the two STRICT luminance RAMP-order
- * laws below (a ramp is an ordering property of the tier set, not a
- * contrast measurement against a ground — it belongs with the payload
- * census, and both files keep the shared `luminance()` helper for exactly
- * that reason).
+ * The WCAG contrast laws for this payload (faint/subtle inks, body-and-accent
+ * ramp, focus ring on the seven shipped grounds) moved to
+ * tests/TokenContrastTest.php — the unified family template [S-themes-08].
+ * This file keeps the payload census and the strict luminance ramp orders
+ * those contrast laws build on.
  */
 final class SampleThemePluginTest extends TestCase
 {
@@ -446,4 +442,5 @@ final class SampleThemePluginTest extends TestCase
 
         return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
     }
+
 }

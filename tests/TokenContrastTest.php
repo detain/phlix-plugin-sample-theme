@@ -343,7 +343,7 @@ final class TokenContrastTest extends TestCase
      *
      * Template-mandatory shape (phlix-themes-008): the sweep iterates EVERY
      * shipped theme (the base payload and the high-contrast variant merged
-     * the way the host paints it) — no positional `$themes[0]` reading,
+     * the way the host paints it) — no positional first-element reading,
      * because the rules that only measure the first payload certify a fork
      * that ships its problem in variant position. The ground set (phlix-
      * themes-009) carries the composited input surface over each page

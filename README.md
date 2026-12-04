@@ -215,6 +215,34 @@ equal — making `--accent-text` the on-fill value renders accent-on-accent text
 at ≈1:1 (one green-hued theme family shipped exactly that bug as focus text and
 initials).
 
+## Boundary contrast posture [S-themes-22]
+
+Measured against the seven graded surfaces
+`tests/TokenContrastTest.php` grades (the elevation stack, both composited
+glass layers, and the input fill), the graded boundary tiers are
+`--border` `#1e2735` at 1.02..1.35:1 and `--border-strong` `#2c3849` at 1.30..1.71:1;
+`--border-subtle` `#141b26` is inner-separator decoration, pinned only by
+the luminance-ramp law. These are decorative hairlines — below WCAG
+1.4.11's 3:1 non-text floor on every ground — and deliberately so until
+the owner rules on a boundary lift; no shipped hex moves here.
+
+Where the host paints it: phlix-ui sets `var(--border)` panel and control
+rules and `var(--border-strong)` card and menu outlines (77
+`var(--border-strong)` seats across 55 files, e.g. `MediaCard.vue`,
+`UserMenu.vue`, `AuthCard.vue`), while its static contrast lock
+`src/tokens/contrast.test.ts` designates `--border*` decorative and grades
+no boundary ratio. The theme-side twin carries the duty: every sub-floor
+pair is pinned as measured `BOUNDARY_DEBT`, and a `--border-strong` lift
+that clears 3:1 reddens that debt law, forcing each row's retirement into
+positive law. The luminance ramp subtle < border < strong stays strict
+either way.
+
+The high-contrast variant proves the AA route: `sample-dusk-high-contrast`
+ships `--border-strong` `#7d8ba3` at 4.47..5.88:1 —
+clearing 3:1 on all seven grounds, bound as positive law — with its
+`--border` `#55637a` at 2.53..3.33:1 carried as stated debt on the two
+brightest surfaces.
+
 ## What the two sample themes demonstrate
 
 | Theme | `extends` | Point |

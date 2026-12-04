@@ -20,7 +20,8 @@ phlix-plugin-sample-theme/
 ├── dev-stubs/                  # host-only contracts, for THIS repo's CI only
 ├── tests/
 │   ├── bootstrap.php
-│   ├── SampleThemePluginTest.php   # payload laws: counts, grammar, contrast, aliases
+│   ├── SampleThemePluginTest.php   # payload laws: counts, grammar, ramps, aliases
+│   ├── TokenContrastTest.php       # family reference template: faint/subtle/ring + body/accent AA laws
 │   └── SecurityAuditCheckTest.php  # guard: pins the gate script + workflow against neutering
 ├── phpunit.xml
 ├── phpstan.neon
